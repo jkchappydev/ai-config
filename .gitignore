@@ -9,9 +9,6 @@ claude/skills/synced/
 claude/skills/.trash/
 claude/skills/**/page-map.md
 
-# 서버 접속 정보 등 기기 전용 참고자료
-claude/references/
-
 # OS 부산물
 .DS_Store
 
