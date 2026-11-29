@@ -99,6 +99,7 @@ MSYS=winsymlinks:nativestrict ./install.sh
 | `design-taste-frontend` | 웹 페이지와 화면을 만들거나 고칠 때 쓰는 프론트엔드 디자인 기준 |
 | `hallmark` | 새 페이지 디자인, 디자인 감사·재설계, URL·스크린샷에서 디자인 추출 |
 | `flow-diagram` | 시스템·API 동작 흐름을 Cobalt 테마 인라인 SVG Artifact로 작성 |
+| `server-check` | SSH로 원격 Linux 서버에 접속해 자원·서비스·보안 상태를 읽기 전용으로 점검. 접속 정보는 `~/.claude/references/`에서 읽음 |
 
 ### 커맨드 (`claude/commands/`)
 
