@@ -49,12 +49,36 @@ failed=$(systemctl --failed --no-legend --plain 2>/dev/null)
 section "리스닝 포트"
 ss -tlnH 2>/dev/null | awk '{print $4}' | sort -u
 
-# 컨테이너
+# Docker 엔진, 컨테이너, 디스크 사용량
 section "Docker"
-if command -v docker >/dev/null 2>&1; then
-  docker ps -a --format '{{.Names}}\t{{.Status}}' 2>&1 | head -30
-else
+if ! command -v docker >/dev/null 2>&1; then
   echo "설치 안 됨"
+elif ! docker info >/dev/null 2>&1; then
+  echo "Service: $(systemctl is-active docker 2>/dev/null)"
+  echo "접근 불가 (데몬 중지 또는 docker 그룹 권한 없음)"
+else
+  echo "Version: $(docker version -f '{{.Server.Version}}' 2>/dev/null)"
+  echo "Service: $(systemctl is-active docker 2>/dev/null), enabled: $(systemctl is-enabled docker 2>/dev/null)"
+  echo "Containers: $(docker ps -q | wc -l) running / $(docker ps -aq | wc -l) total"
+  echo "Images: $(docker images -q | sort -u | wc -l)"
+
+  # 컨테이너별 상태와 재시작 횟수
+  echo "-- 컨테이너"
+  ids=$(docker ps -aq)
+  if [ -n "$ids" ]; then
+    docker inspect -f '{{.Name}}	{{.State.Status}}	health={{if .State.Health}}{{.State.Health.Status}}{{else}}-{{end}}	restarts={{.RestartCount}}' $ids | sed 's#^/##' | head -30
+  else
+    echo "없음"
+  fi
+
+  # 외부(모든 인터페이스)에 공개된 포트는 ufw 를 우회하므로 따로 표시
+  echo "-- 외부 공개 포트"
+  public=$(docker ps --format '{{.Names}}	{{.Ports}}' | grep -E '(0\.0\.0\.0|\[::\]):[0-9]+->' || true)
+  [ -n "$public" ] && echo "$public" || echo "없음"
+
+  # 디스크 사용량과 회수 가능 공간
+  echo "-- 디스크 사용량"
+  docker system df 2>/dev/null
 fi
 
 # 패키지 업데이트
