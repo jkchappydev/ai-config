@@ -75,6 +75,7 @@ MSYS=winsymlinks:nativestrict ./install.sh
 
 - **superpowers** (브레인스토밍·계획·TDD·디버깅·코드 리뷰 작업 절차): `plugins.conf`에 등록해서 `install.sh`로 설치한다.
 - **context7** (라이브러리·프레임워크 최신 공식 문서 조회): `npx`로 실행하는 MCP를 `claude mcp add -s user`로 등록한다.
+- **playwright** (브라우저를 직접 조작해 화면 동작 확인): `npx`로 실행하는 MCP를 `claude mcp add -s user`로 등록한다.
 - **claude-code-setup** (프로젝트에 맞는 hook·스킬·MCP 추천): `plugins.conf`에 등록해서 `install.sh`로 설치한다.
 - **계정 커넥터** (Claude Docs, Notion, Google Drive, Google Calendar, Gmail): Anthropic 계정에 붙으므로 저장소에서 관리하지 않는다. 같은 계정으로 로그인하면 따라온다.
 - **21st** (자연어 설명으로 UI 컴포넌트 생성): 기본 구성에 넣지 않는다. 필요하면 https://21st.dev/mcp 에서 키를 발급받아 `claude mcp add -s user`로 등록한다.
@@ -174,12 +175,19 @@ claude.ai 계정에 연결한 커넥터는 설정 파일이 아니라 Anthropic 
 | MCP | 용도 | 연결 주소 | 키 발급 홈페이지 | 비용 | 홈페이지 |
 |---|---|---|---|---|---|
 | `context7` | 라이브러리·프레임워크 최신 공식 문서 조회 | `npx -y @upstash/context7-mcp@latest` (로컬 실행) | 필요 없음 | 무료 | [context7.com](https://context7.com) |
+| `playwright` | 브라우저를 열어 클릭·입력·스크린샷으로 화면 동작 확인 | `npx -y @playwright/mcp@latest` (로컬 실행) | 필요 없음 | 무료 | [github.com/microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) |
 | `21st` | 자연어 설명으로 UI 컴포넌트 생성 | `https://21st.dev/api/mcp` | https://21st.dev/mcp | 무료 키 제공 | [21st.dev](https://21st.dev), [github.com/21st-dev/magic-mcp](https://github.com/21st-dev/magic-mcp) |
 
 `context7`은 Node.js가 설치된 기기에서 아래 명령으로 등록한다.
 
 ```bash
 claude mcp add -s user context7 -- npx -y @upstash/context7-mcp@latest
+```
+
+`playwright`도 Node.js가 설치된 기기에서 아래 명령으로 등록한다. 브라우저는 설치된 Chrome을 사용하며, 없으면 처음 실행할 때 안내에 따라 설치한다.
+
+```bash
+claude mcp add -s user playwright -- npx -y @playwright/mcp@latest
 ```
 
 `21st`은 기본 구성에 넣지 않는다. 필요한 기기에서 아래 순서로 등록한다.
