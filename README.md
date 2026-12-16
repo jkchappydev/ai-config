@@ -11,7 +11,7 @@ Claude Code(`~/.claude`)와 Codex(`~/.codex`)의 개인 전역 설정을 한 저
 ~/ai-config/
   claude/
     CLAUDE.md              # ★ 공통 개발 지침 본문 (Claude Code와 Codex가 함께 보는 단일 원본)
-    settings.json          # model, permissions, statusLine, hooks 등
+    settings.json          # model, permissions, statusLine, hooks 등 (기기 전용, git 제외)
     statusline-command.sh  # 상태줄 스크립트
     rules/                 # 항상 로드되는 추가 규칙
     skills/                # 전역 스킬
@@ -32,6 +32,9 @@ Claude Code(`~/.claude`)와 Codex(`~/.codex`)의 개인 전역 설정을 한 저
 | `~/.claude/skills` | `claude/skills` |
 | `~/.claude/commands` | `claude/commands` |
 | `~/.codex/AGENTS.md` | `claude/CLAUDE.md` |
+
+`claude/settings.json`은 기기마다 앱이 hook 등을 자동으로 추가해서 git에서 제외한다.
+파일은 기기마다 직접 만들고, 없으면 `install.sh`가 링크를 건너뛴다.
 
 ## 지침은 CLAUDE.md 한 곳에만 쓴다
 

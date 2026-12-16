@@ -4,6 +4,9 @@
 # 기기 전용 규칙 (~/.claude/rules/*.local.md 로 노출됨)
 claude/rules/*.local.md
 
+# 기기 전용 설정 (앱이 hook 등을 자동으로 추가함)
+claude/settings.json
+
 # Claude Code가 런타임에 만드는 것
 claude/skills/synced/
 claude/skills/.trash/
