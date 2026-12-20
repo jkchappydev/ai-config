@@ -62,6 +62,7 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 | `design-taste-frontend` | 웹 페이지와 화면을 새로 만들 때의 디자인 기준 | "회사 소개 랜딩 페이지 만들어줘" |
 | `unslop` | AI가 만든 티가 나는 기존 화면을 다듬기 | "이 대시보드 AI 티 안 나게 다듬어줘", `/unslop` |
 | `emil-design-eng` | 버튼 눌림·hover 상태, 팝오버, 툴팁 타이밍, 전환 애니메이션 같은 컴포넌트 인터랙션 다듬기 (Emil Kowalski) | "이 드롭다운 열리고 닫히는 애니메이션 다듬어줘" |
+| `web-design-guidelines` | Vercel 웹 인터페이스 가이드라인으로 UI 코드의 접근성·포커스·폼·애니메이션·성능 점검 | "src/components 리뷰해줘", `/web-design-guidelines <파일 또는 패턴>` |
 | `hallmark` | 새 페이지 디자인, 디자인 감사·재설계, URL·스크린샷에서 디자인 추출 | `hallmark audit <대상>`, `hallmark redesign <대상>`, `hallmark study <URL 또는 스크린샷>` |
 | `flow-diagram` | 시스템·API 동작 흐름을 인라인 SVG 그림으로 작성 | "로그인 API 동작 흐름 그려줘" |
 | `server-check` | SSH로 원격 서버의 자원·Docker·보안 상태를 읽기 전용으로 점검 | "홈서버 점검해줘". 접속 정보는 `~/.claude/references/`에 먼저 둔다 |
