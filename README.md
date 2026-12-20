@@ -44,6 +44,14 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 9. UI 문구는 기업용 업무 시스템에 맞는 공식적이고 간결한 문체로 쓴다.
 10. Context7은 최신 공식 문서가 실제로 필요한 작업에서만 호출한다.
 
+## 커맨드
+
+| 커맨드 | 용도 |
+|---|---|
+| `/gh-push` | 현재 프로젝트를 GitHub에 올리고 main으로 푸시 |
+| `/new-project-nextjs` | Next.js 프로젝트 생성, 검증, GitHub 업로드 |
+| `/new-project-springboot` | Spring Boot 프로젝트 생성, 검증, GitHub 업로드 |
+
 ## 스킬
 
 | 스킬 | 용도 |
@@ -54,14 +62,6 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 | `flow-diagram` | 시스템·API 동작 흐름을 인라인 SVG 그림으로 작성 |
 | `server-check` | SSH로 원격 서버의 자원·Docker·보안 상태를 읽기 전용으로 점검 |
 
-## 커맨드
-
-| 커맨드 | 용도 |
-|---|---|
-| `/gh-push` | 현재 프로젝트를 GitHub에 올리고 main으로 푸시 |
-| `/new-project-nextjs` | Next.js 프로젝트 생성, 검증, GitHub 업로드 |
-| `/new-project-springboot` | Spring Boot 프로젝트 생성, 검증, GitHub 업로드 |
-
 ## 플러그인과 MCP
 
 | 이름 | 종류 | 용도 |
@@ -71,4 +71,3 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 | `context7` | MCP | 라이브러리 최신 공식 문서 조회 |
 | `playwright` | MCP | 브라우저를 조작해 화면 동작 확인 |
 | `21st` | MCP | UI 컴포넌트·섹션 검색, 생성, 디자인 규칙 검사 |
-| Claude Docs, Notion, Google, Gmail | 계정 커넥터 | 같은 계정으로 로그인하면 따라옴 |
