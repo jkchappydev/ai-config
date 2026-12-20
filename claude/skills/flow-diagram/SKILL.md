@@ -19,9 +19,9 @@ description: 시스템, API, 서비스 간 동작 흐름을 그림으로 그려 
 
 ## 2. 디자인
 
-`~/.claude/skills/hallmark`의 Cobalt 테마(`modern-minimal`)를 사용한다.
+Cobalt 테마(`modern-minimal`)를 사용한다.
 
-상세 기준: `references/themes/cobalt.md`
+상세 기준: `references/cobalt.md`
 
 - 라이트 테마로 고정하고, 색상은 OKLCH 토큰을 사용한다.
 - 배경은 차가운 흰색, 상자는 얇은 테두리와 10px 둥근 모서리를 사용한다.

@@ -38,7 +38,7 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 3. 기능 구현은 git worktree에서 진행하고, 애플리케이션 기동과 종료는 사용자가 직접 한다.
 4. 기능을 바꾸면 테스트를 함께 작성하고 `./gradlew test`로 검증한다.
 5. 작업 맥락은 프로젝트 인수인계 문서(`HANDOFF.md`)에 남긴다. 비밀 정보는 기록하지 않는다.
-6. 화면은 장식보다 의미 전달을 우선한다. 새 화면은 `design-taste-frontend`, 기존 화면 다듬기는 `unslop`을 쓴다.
+6. 화면은 장식보다 의미 전달을 우선한다. 디자인 스킬은 역할별로 나눠 쓴다(새 화면 `design-taste-frontend`, 다듬기 `unslop`, 인터랙션 `emil-design-eng`, 리뷰 `web-design-guidelines`).
 7. 화면 변경은 Playwright로 실제 브라우저에서 확인한 뒤 완료를 보고한다.
 8. 설계는 사용자 수백~수천 명 규모를 가정한다. 목록 제한, N+1 회피, 인덱스를 검토한다.
 9. UI 문구는 기업용 업무 시스템에 맞는 공식적이고 간결한 문체로 쓴다.
@@ -63,7 +63,6 @@ Windows(Git Bash)에서는 `MSYS=winsymlinks:nativestrict ./install.sh`로 실�
 | `unslop` | AI가 만든 티가 나는 기존 화면을 다듬기 | "이 대시보드 AI 티 안 나게 다듬어줘", `/unslop` |
 | `emil-design-eng` | 버튼 눌림·hover 상태, 팝오버, 툴팁 타이밍, 전환 애니메이션 같은 컴포넌트 인터랙션 다듬기 (Emil Kowalski) | "이 드롭다운 열리고 닫히는 애니메이션 다듬어줘" |
 | `web-design-guidelines` | Vercel 웹 인터페이스 가이드라인으로 UI 코드의 접근성·포커스·폼·애니메이션·성능 점검 | "src/components 리뷰해줘", `/web-design-guidelines <파일 또는 패턴>` |
-| `hallmark` | 새 페이지 디자인, 디자인 감사·재설계, URL·스크린샷에서 디자인 추출 | `hallmark audit <대상>`, `hallmark redesign <대상>`, `hallmark study <URL 또는 스크린샷>` |
 | `flow-diagram` | 시스템·API 동작 흐름을 인라인 SVG 그림으로 작성 | "로그인 API 동작 흐름 그려줘" |
 | `server-check` | SSH로 원격 서버의 자원·Docker·보안 상태를 읽기 전용으로 점검 | "홈서버 점검해줘". 접속 정보는 `~/.claude/references/`에 먼저 둔다 |
 
